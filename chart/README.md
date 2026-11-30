@@ -1,6 +1,6 @@
 # Firmirror Helm Chart
 
-This Helm chart deploys Firmirror as a Kubernetes CronJob, or as a daemon (see [Daemon](#daemon)), to periodically sync firmware from hardware vendor sources (Dell and HPE) and create an LVFS-compatible firmware repository.
+This Helm chart deploys Firmirror as a Kubernetes CronJob, or as a daemon (see [Daemon](#daemon)), to periodically sync firmware from hardware vendor sources (Dell, HPE and Lenovo) and create an LVFS-compatible firmware repository.
 
 ## Prerequisites
 
@@ -57,6 +57,9 @@ The following table lists the configurable parameters of the Firmirror chart and
 | `vendors.hpe.enabled` | Enable HPE firmware sync | `false` |
 | `vendors.hpe.gens` | Comma-separated HPE generations (gen10,gen11,gen12) | `""` |
 | `vendors.hpe.baseUrl` | Copy of `https://downloads.linux.hpe.com/SDR/repo` to read from (URL, `file://` URL or directory) | `""` |
+| `vendors.lenovo.enabled` | Enable Lenovo firmware sync | `false` |
+| `vendors.lenovo.machineTypes` | Comma-separated Lenovo machine types (required when enabled) | `""` |
+| `vendors.lenovo.catalogUrl` | Catalog service to ask for the packages of a machine type | `""` (the one Lenovo's own tools use) |
 | `storage.outputDir` | Output directory inside container (for local storage) | `/data/firmirror` |
 | `storage.s3.enabled` | Enable S3 storage backend | `false` |
 | `storage.s3.cleanup` | Replace rebuilt metadata releases and delete unreferenced CAB packages | `false` |

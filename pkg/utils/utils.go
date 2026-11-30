@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -16,6 +17,25 @@ import (
 )
 
 const maxRetries = 3
+
+// defaultUserAgent is what a request says it is, unless the context carries
+// another one.
+const defaultUserAgent = "firmirror"
+
+type userAgentKey struct{}
+
+// WithUserAgent returns a context whose requests send userAgent instead of the
+// default, for a vendor whose servers ask for something else.
+func WithUserAgent(ctx context.Context, userAgent string) context.Context {
+	return context.WithValue(ctx, userAgentKey{}, userAgent)
+}
+
+func userAgentOf(ctx context.Context) string {
+	if userAgent, ok := ctx.Value(userAgentKey{}).(string); ok && userAgent != "" {
+		return userAgent
+	}
+	return defaultUserAgent
+}
 
 // schemeInvalid is the scheme splitSource reports for a malformed URL. It cannot
 // collide with a real scheme.
@@ -270,6 +290,42 @@ func splitSource(source string) (scheme, path string) {
 }
 
 func httpGet(ctx context.Context, address string, client *http.Client) (io.ReadCloser, error) {
+	return httpDo(ctx, address, client, func() (*http.Request, error) {
+		return http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
+	})
+}
+
+// PostJSON posts body as JSON and reads the whole response, which a positive
+// limit caps; 0 is no limit. It retries like a download does, and errors never
+// contain the credentials or query of the URL.
+func PostJSON(ctx context.Context, address string, body []byte, limit int64) ([]byte, error) {
+	address = strings.TrimSpace(address)
+	if !IsRemote(address) {
+		return nil, fmt.Errorf("%s is not an HTTP(S) URL", Redacted(address))
+	}
+	reader, err := httpDo(ctx, address, lenientClient, func() (*http.Request, error) {
+		req, err := http.NewRequestWithContext(ctx, http.MethodPost, address, bytes.NewReader(body))
+		if err != nil {
+			return nil, err
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Accept", "application/json")
+		return req, nil
+	})
+	if err != nil {
+		return nil, redactErr(err, address)
+	}
+	defer reader.Close()
+	data, err := ReadAllLimited(reader, limit, Redacted(address))
+	if err != nil {
+		return nil, redactErr(err, address)
+	}
+	return data, nil
+}
+
+// httpDo sends the request newRequest builds, again after a network error, a
+// 5xx or a 429, and returns the body of a 200.
+func httpDo(ctx context.Context, address string, client *http.Client, newRequest func() (*http.Request, error)) (io.ReadCloser, error) {
 	var resp *http.Response
 
 	for attempt := 0; attempt <= maxRetries; attempt++ {
@@ -277,12 +333,12 @@ func httpGet(ctx context.Context, address string, client *http.Client) (io.ReadC
 			return nil, ctx.Err()
 		}
 
-		req, err := http.NewRequestWithContext(ctx, "GET", address, nil)
+		req, err := newRequest()
 		if err != nil {
 			return nil, fmt.Errorf("failed to create request: %w", err)
 		}
 
-		req.Header.Set("User-Agent", "firmirror")
+		req.Header.Set("User-Agent", userAgentOf(ctx))
 
 		resp, err = client.Do(req)
 		if err != nil {

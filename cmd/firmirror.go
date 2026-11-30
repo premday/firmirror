@@ -31,6 +31,12 @@ type HPEFlags struct {
 	BaseURL string   `help:"Read the firmware from this copy of https://downloads.linux.hpe.com/SDR/repo instead of the SDR repository itself. It takes an HTTP(S) URL, a file:// URL, or a plain directory, so an rsync mirror can be read where it sits. It is the directory holding the fwpp-<gen> repositories, and the published metadata keeps pointing at the public one." default:"https://downloads.linux.hpe.com/SDR/repo"`
 }
 
+type LenovoFlags struct {
+	Enable       bool     `help:"Enable Lenovo firmware fetching." default:"false"`
+	MachineTypes []string `help:"List of machine types to fetch firmware for. They are 4 characters, for example \"7D2X\" for the ThinkSystem SR645. At least one is required when Lenovo is enabled: Lenovo lists its firmware per machine type, and each one is one query to its catalog."`
+	CatalogURL   string   `help:"Ask this catalog service for the packages of a machine type instead of the one Lenovo's own tools use. It must be an HTTP(S) URL." default:"https://support.lenovo.com/services/ContentService/SearchDrivers"`
+}
+
 type S3 struct {
 	Enable   bool   `help:"Use S3 storage backend instead of local filesystem. Requires AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables" default:"false"`
 	Cleanup  bool   `help:"Replace rebuilt releases in metadata and delete unreferenced CAB packages from S3 after saving metadata." default:"false"`
@@ -76,6 +82,7 @@ type DaemonFlags struct {
 var args struct {
 	DellFlags       `embed:"" prefix:"dell." group:"Dell" help:"Dell firmware fetching."`
 	HPEFlags        `embed:"" prefix:"hpe." group:"HPE" help:"HPE firmware fetching."`
+	LenovoFlags     `embed:"" prefix:"lenovo." group:"Lenovo" help:"Lenovo firmware fetching."`
 	S3              `embed:"" prefix:"s3." group:"S3 Storage" help:"S3 storage backend configuration."`
 	Signature       `embed:"" prefix:"sign." group:"Signature" help:"Metadata signing configuration."`
 	BKC             `embed:"" prefix:"bkc." group:"Rollout rings" help:"Rollout ring configuration."`

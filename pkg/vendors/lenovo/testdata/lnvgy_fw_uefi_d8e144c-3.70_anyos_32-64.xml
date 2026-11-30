@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="ibmupdate.xsl"?>
+<!DOCTYPE CIM SYSTEM "cimv20.dtd">
+<CIM CIMVERSION="2.0" DTDVERSION="2.0">
+    <MESSAGE ID="1" PROTOCOLVERSION="1.0">
+        <SIMPLEREQ>
+            <IMETHODCALL NAME="CreateInstance">
+                <LOCALNAMESPACEPATH>
+                    <NAMESPACE NAME="root"/>
+                    <NAMESPACE NAME="cimv2"/>
+                </LOCALNAMESPACEPATH>
+                <IPARAMVALUE NAME="NewInstance">
+                    <INSTANCE CLASSNAME="IBMPSG_SystemUpdateElement">
+                        <PROPERTY NAME="SoftwareElementID" TYPE="string">
+                            <VALUE>D8E1</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="Version" TYPE="string">
+                            <VALUE>Version 3.70 -[d8e144c-3.70]-</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="buildNumber" TYPE="string">
+                            <VALUE>d8e144c</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="identificationCode" TYPE="string">
+                            <VALUE>lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="xmlFilename" TYPE="string">
+                            <VALUE>lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.xml</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="installCommandLine" TYPE="string">
+                            <VALUE>uxspi up -e all -i lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.uxz -s all -u --ignore-req --latest</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="unattendedInstallCommandLine" TYPE="string">
+                            <VALUE>uxspi up -e all -i lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.uxz -s all -u --ignore-req --latest</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="rebootRequired" TYPE="uint8">
+                            <VALUE>3</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="SoftwareElementState" TYPE="uint16">
+                            <VALUE>1</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="ibmSchemaVersion" TYPE="string">
+                            <VALUE>3.1</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="installDirectory" TYPE="string">
+                            <VALUE>.</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="installationNotes" TYPE="string">
+                            <VALUE>See Readme file</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="languageEdition" TYPE="string">
+                            <VALUE>All</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="manufacturer" TYPE="string">
+                            <VALUE>Lenovo</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="regions" TYPE="string">
+                            <VALUE>Worldwide</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="revisionHistory" TYPE="string">
+                            <VALUE>See Change History file</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="crcType" TYPE="uint32">
+                            <VALUE>2</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="unpack" TYPE="uint16">
+                            <VALUE>0</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="updateSelection" TYPE="string">
+                            <VALUE>auto</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="installLog" TYPE="string">
+                            <VALUE>.</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="payloadCompressionType" TYPE="uint32">
+                            <VALUE>0</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="unattendedUninstallCommandLine" TYPE="string">
+                            <VALUE>not supported</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="uninstallCommandLine" TYPE="string">
+                            <VALUE>not supported</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="crc" TYPE="string">
+                            <VALUE>4eb3356f</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="size" TYPE="uint32">
+                            <VALUE>15820</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="payload" TYPE="string">
+                            <VALUE>lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.uxz</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="readme" TYPE="string">
+                            <VALUE>lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.txt</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="revisionHistoryFile" TYPE="string">
+                            <VALUE>lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.chg</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="Name" TYPE="string">
+                            <VALUE>Lenovo System UEFI/BIOS Firmware</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="description" TYPE="string">
+                            <VALUE>Lenovo System UEFI/BIOS Firmware</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="releaseDate" TYPE="datetime">
+                            <VALUE>20251030000000.000000-300</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="timestamp" TYPE="datetime">
+                            <VALUE>20251030113710.000000-300</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="severity" TYPE="uint8">
+                            <VALUE>2</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="category" TYPE="string">
+                            <VALUE>UEFI</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="TargetOperatingSystem" TYPE="uint16">
+                            <VALUE>0</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="type" TYPE="uint16">
+                            <VALUE>1</VALUE>
+                        </PROPERTY>
+                        <PROPERTY NAME="checkPrereqForApplicableSystem" TYPE="uint32">
+                            <VALUE>1</VALUE>
+                        </PROPERTY>
+                        <PROPERTY.ARRAY NAME="applicableMachineTypes" TYPE="string">
+                            <VALUE.ARRAY>
+                                <VALUE>ThinkSystem SR665-[7D2V]-</VALUE>
+                                <VALUE>ThinkSystem SR665-[7D2W]-</VALUE>
+                                <VALUE>ThinkSystem SR645-[7D2X]-</VALUE>
+                                <VALUE>ThinkSystem SR645-[7D2Y]-</VALUE>
+                                <VALUE>ThinkSystem SR645-[7D2X]-</VALUE>
+                                <VALUE>ThinkSystem SR645-[7D2Y]-</VALUE>
+                                <VALUE>ThinkSystem SR665-[7D2V]-</VALUE>
+                                <VALUE>ThinkSystem SR665-[7D2W]-</VALUE>
+                                <VALUE>ThinkAgile VX5575/7576/7576/3575-[7D43]-</VALUE>
+                                <VALUE>ThinkAgile VX2375/3375/7375-N/3376-[7D82]-</VALUE>
+                            </VALUE.ARRAY>
+                        </PROPERTY.ARRAY>
+                        <PROPERTY.ARRAY NAME="applicableOperatingSystems" TYPE="uint32">
+                            <VALUE.ARRAY>
+                                <VALUE>0</VALUE>
+                            </VALUE.ARRAY>
+                        </PROPERTY.ARRAY>
+                        <PROPERTY.ARRAY NAME="orderedMachineTypeList" TYPE="string">
+                            <VALUE.ARRAY>
+                                <VALUE>7D2V</VALUE>
+                                <VALUE>7D2W</VALUE>
+                                <VALUE>7D2X</VALUE>
+                                <VALUE>7D2Y</VALUE>
+                                <VALUE>7D2X</VALUE>
+                                <VALUE>7D2Y</VALUE>
+                                <VALUE>7D2V</VALUE>
+                                <VALUE>7D2W</VALUE>
+                                <VALUE>7D43</VALUE>
+                                <VALUE>7D82</VALUE>
+                            </VALUE.ARRAY>
+                        </PROPERTY.ARRAY>
+                        <PROPERTY.ARRAY NAME="orderedOSList" TYPE="uint32">
+                            <VALUE.ARRAY>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                            </VALUE.ARRAY>
+                        </PROPERTY.ARRAY>
+                        <PROPERTY.ARRAY NAME="orderedOSArchitectureList" TYPE="uint32">
+                            <VALUE.ARRAY>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                                <VALUE>0</VALUE>
+                            </VALUE.ARRAY>
+                        </PROPERTY.ARRAY>
+                        <PROPERTY.ARRAY NAME="preReq" TYPE="string">
+                            <VALUE.ARRAY>
+                                <VALUE>lnvgy_fw_uefi_d8e132g-3.10_anyos_32-64</VALUE>
+                                <VALUE>lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch</VALUE>
+                            </VALUE.ARRAY>
+                        </PROPERTY.ARRAY>
+                    </INSTANCE>
+                </IPARAMVALUE>
+            </IMETHODCALL>
+        </SIMPLEREQ>
+    </MESSAGE>
+</CIM>

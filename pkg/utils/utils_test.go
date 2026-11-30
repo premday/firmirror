@@ -300,6 +300,95 @@ func TestARedirectDoesNotSendTheURLItCameFromToTheNextHost(t *testing.T) {
 	assert.Empty(t, referer)
 }
 
+func TestRequestsSayFirmirrorUnlessTheContextCarriesAnotherUserAgent(t *testing.T) {
+	var agent string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		agent = r.UserAgent()
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer server.Close()
+
+	_, err := ReadSource(context.Background(), server.URL, 0, false)
+	require.NoError(t, err)
+	assert.Equal(t, "firmirror", agent)
+
+	_, err = ReadSource(WithUserAgent(context.Background(), "Mozilla/5.0 (compatible; firmirror)"), server.URL, 0, false)
+	require.NoError(t, err)
+	assert.Equal(t, "Mozilla/5.0 (compatible; firmirror)", agent)
+
+	_, err = ReadSource(WithUserAgent(context.Background(), ""), server.URL, 0, false)
+	require.NoError(t, err)
+	assert.Equal(t, "firmirror", agent)
+}
+
+func TestPostJSONSendsTheBodyAndTheUserAgentOfTheContext(t *testing.T) {
+	var method, contentType, agent, body string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		method, contentType, agent = r.Method, r.Header.Get("Content-Type"), r.UserAgent()
+		sent, _ := io.ReadAll(r.Body)
+		body = string(sent)
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	}))
+	defer server.Close()
+
+	ctx := WithUserAgent(context.Background(), "Mozilla/5.0 (compatible; firmirror)")
+	got, err := PostJSON(ctx, server.URL, []byte(`{"a":1}`), 0)
+
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"ok":true}`, string(got))
+	assert.Equal(t, http.MethodPost, method)
+	assert.Equal(t, "application/json", contentType)
+	assert.Equal(t, "Mozilla/5.0 (compatible; firmirror)", agent)
+	assert.Equal(t, `{"a":1}`, body)
+}
+
+func TestPostJSONSendsTheWholeBodyAgainWhenItRetries(t *testing.T) {
+	saved := retryBackoff
+	retryBackoff = time.Millisecond
+	t.Cleanup(func() { retryBackoff = saved })
+	var bodies []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		sent, _ := io.ReadAll(r.Body)
+		bodies = append(bodies, string(sent))
+		if len(bodies) < 3 {
+			http.Error(w, "busy", http.StatusInternalServerError)
+			return
+		}
+		_, _ = w.Write([]byte("done"))
+	}))
+	defer server.Close()
+
+	got, err := PostJSON(context.Background(), server.URL, []byte(`{"a":1}`), 0)
+
+	require.NoError(t, err)
+	assert.Equal(t, "done", string(got))
+	assert.Equal(t, []string{`{"a":1}`, `{"a":1}`, `{"a":1}`}, bodies)
+}
+
+func TestPostJSONRefusesALocalSourceAndAnOversizedAnswer(t *testing.T) {
+	_, err := PostJSON(context.Background(), "/tmp/catalog.json", []byte("{}"), 0)
+	assert.ErrorContains(t, err, "is not an HTTP(S) URL")
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte("0123456789")) }))
+	defer server.Close()
+	_, err = PostJSON(context.Background(), server.URL, []byte("{}"), 5)
+	assert.ErrorIs(t, err, ErrTooLarge)
+}
+
+func TestPostJSONErrorsSayNoTokenInTheURL(t *testing.T) {
+	saved := retryBackoff
+	retryBackoff = time.Millisecond
+	t.Cleanup(func() { retryBackoff = saved })
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+
+	_, err := PostJSON(ctx, "https://user:pw@127.0.0.1:1/x?token=SECRET", []byte("{}"), 0)
+
+	require.Error(t, err)
+	assert.NotContains(t, err.Error(), "SECRET")
+	assert.NotContains(t, err.Error(), "pw")
+}
+
 func TestRedactedLeavesAPathAlone(t *testing.T) {
 	assert.Equal(t, "/tmp/a?b#c", Redacted("/tmp/a?b#c"))
 }

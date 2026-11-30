@@ -130,6 +130,14 @@ The arguments choosing the vendors to mirror
 {{- end }}
 {{- end }}
 {{- end }}
+{{- if .Values.vendors.lenovo.enabled }}
+- "--lenovo.enable"
+- {{ printf "--lenovo.machine-types=%s" (required "vendors.lenovo.machineTypes is required when Lenovo is enabled" .Values.vendors.lenovo.machineTypes) | quote }}
+{{- if .Values.vendors.lenovo.catalogUrl }}
+- {{ printf "--lenovo.catalog-url=%s" .Values.vendors.lenovo.catalogUrl | quote }}
+{{- end }}
+{{- end }}
+{{- end }}
 
 {{/*
 The arguments of the refresh

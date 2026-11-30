@@ -25,6 +25,10 @@ Firmirror has been configured to run as a CronJob with the following settings:
     Generations: {{ .Values.vendors.hpe.gens }}
     {{- end }}
   {{- end }}
+  {{- if .Values.vendors.lenovo.enabled }}
+  - Lenovo firmware
+    Machine types: {{ .Values.vendors.lenovo.machineTypes }}
+  {{- end }}
 
   Output directory: {{ .Values.storage.outputDir }}
   {{- if .Values.persistence.enabled }}

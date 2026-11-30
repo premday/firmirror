@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="firmware">
+  <id>com.lenovo.808ef516-4c18-5cc7-8ab0-14a76724a808</id>
+  <name>Lenovo XClarity Controller (XCC/BMC) Firmware</name>
+  <summary>Lenovo XClarity Controller (XCC/BMC) Firmware</summary>
+  <developer_name>Lenovo</developer_name>
+  <description></description>
+  <provides>
+    <firmware type="flashed">4dc469c4-cd2c-59d9-be1d-8a21f16d3067</firmware>
+  </provides>
+  <url type=""></url>
+  <metadata_license>proprietary</metadata_license>
+  <project_license>proprietary</project_license>
+  <releases>
+    <release version="6.12" date="2025-08-08" timestamp="1754629200" install_duration="0">
+      <description></description>
+      <issues></issues>
+      <artifacts></artifacts>
+    </release>
+  </releases>
+  <requires></requires>
+  <custom>
+    <value key="LVFS::UpdateProtocol">org.dmtf.redfish</value>
+    <value key="LVFS::DeviceIntegrity">signed</value>
+  </custom>
+  <keywords></keywords>
+  <categories>
+    <category>X-BaseboardManagementController</category>
+  </categories>
+</component>
