@@ -129,7 +129,6 @@ The arguments choosing the vendors to mirror
 - {{ printf "--hpe.base-url=%s" .Values.vendors.hpe.baseUrl | quote }}
 {{- end }}
 {{- end }}
-{{- end }}
 {{- if .Values.vendors.lenovo.enabled }}
 - "--lenovo.enable"
 - {{ printf "--lenovo.machine-types=%s" (required "vendors.lenovo.machineTypes is required when Lenovo is enabled" .Values.vendors.lenovo.machineTypes) | quote }}
