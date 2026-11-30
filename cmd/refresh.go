@@ -12,6 +12,7 @@ import (
 	"github.com/premday/firmirror/pkg/firmirror"
 	"github.com/premday/firmirror/pkg/vendors/dell"
 	"github.com/premday/firmirror/pkg/vendors/hpe"
+	"github.com/premday/firmirror/pkg/vendors/lenovo"
 )
 
 // refreshRun is what differs between a refresh command and a run of the daemon.
@@ -60,8 +61,13 @@ func checkRefreshArgs() error {
 	if args.Concurrency < 1 {
 		return fmt.Errorf("concurrency must be at least 1, got %d", args.Concurrency)
 	}
-	if !args.HPEFlags.Enable && !args.DellFlags.Enable {
+	if !args.HPEFlags.Enable && !args.DellFlags.Enable && !args.LenovoFlags.Enable {
 		return fmt.Errorf("no vendor enabled")
+	}
+	if args.LenovoFlags.Enable {
+		if _, err := lenovo.NormalizeMachineTypes(args.LenovoFlags.MachineTypes); err != nil {
+			return fmt.Errorf("--lenovo.machine-types: %w", err)
+		}
 	}
 	return nil
 }
@@ -133,6 +139,15 @@ func refresh(ctx context.Context, storage firmirror.Storage, definitions *bkc.Fi
 	if args.DellFlags.Enable {
 		dellVendor := dell.NewDellVendor(args.DellFlags.MachinesID, args.DellFlags.BaseURL)
 		fm.RegisterVendor("dell", dellVendor)
+	}
+
+	if args.LenovoFlags.Enable {
+		machineTypes, err := lenovo.NormalizeMachineTypes(args.LenovoFlags.MachineTypes)
+		if err != nil {
+			return outcome, fmt.Errorf("--lenovo.machine-types: %w", err)
+		}
+		lenovoVendor := lenovo.NewLenovoVendor(machineTypes, args.LenovoFlags.CatalogURL)
+		fm.RegisterVendor("lenovo", lenovoVendor)
 	}
 
 	// Load existing metadata to avoid reprocessing

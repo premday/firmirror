@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="firmware">
+  <id>com.lenovo.20c5ea57-9650-567b-ba2d-bb256e3d5522</id>
+  <name>Lenovo System UEFI/BIOS Firmware</name>
+  <summary>Lenovo System UEFI/BIOS Firmware</summary>
+  <developer_name>Lenovo</developer_name>
+  <description></description>
+  <provides>
+    <firmware type="flashed">b6188692-d4e0-5b4e-84bf-9167f5e99c51</firmware>
+  </provides>
+  <url type=""></url>
+  <metadata_license>proprietary</metadata_license>
+  <project_license>proprietary</project_license>
+  <releases>
+    <release version="3.70" date="2025-10-30" timestamp="1761800400" install_duration="0">
+      <description></description>
+      <issues></issues>
+      <artifacts></artifacts>
+    </release>
+  </releases>
+  <requires></requires>
+  <custom>
+    <value key="LVFS::DeviceFlags">skips-restart</value>
+    <value key="LVFS::UpdateMessage">Reboot is required for the update to take effect.</value>
+    <value key="LVFS::UpdateProtocol">org.dmtf.redfish</value>
+    <value key="LVFS::DeviceIntegrity">signed</value>
+  </custom>
+  <keywords></keywords>
+  <categories>
+    <category>X-System</category>
+  </categories>
+</component>

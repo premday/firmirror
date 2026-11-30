@@ -1,0 +1,230 @@
+{
+ "ResultCode": 0,
+ "Message": null,
+ "Data": [
+  {
+   "FixID": "lnvgy_fw_retimer_1.15.1-0_platform_x86-64",
+   "Type": "SUP",
+   "ComponentID": "mpt35sas",
+   "Submitter": "zhusx3@lenovo.com",
+   "SubmitterVersion": null,
+   "SupersedesFixIDs": [],
+   "RequisitesFixIDs": [],
+   "Files": [
+    {
+     "Type": "Fix",
+     "Description": "fix",
+     "URL": "https://download.lenovo.com/servers/mig/2022/07/08/55961/lnvgy_fw_retimer_1.15.1-0_platform_x86-64.bin",
+     "FileHash": "6d1663479c72edf89cb4ddf5aff653d7d0d67a24",
+     "Size": 799857
+    },
+    {
+     "Type": "ReadMe",
+     "Description": "readme",
+     "URL": "https://download.lenovo.com/servers/mig/2022/07/08/55961/lnvgy_fw_retimer_1.15.1-0_platform_x86-64.txt",
+     "FileHash": "e40b320bc1503c0ba1bc087dacbbaaca5ee83664",
+     "Size": 1547
+    },
+    {
+     "Type": "InstallXML",
+     "Description": "EEPROM Update for ThinkSystem Retimer (For AnyOS) (InstallXML)",
+     "URL": "https://download.lenovo.com/servers/mig/2022/07/08/55961/lnvgy_fw_retimer_1.15.1-0_platform_x86-64.xml",
+     "FileHash": "edc373eaf3240035adf6bcc35749eba70b83f3ec",
+     "Size": 16567
+    },
+    {
+     "Type": "ChangeHist",
+     "Description": "Change History",
+     "URL": "https://download.lenovo.com/servers/mig/2022/07/08/55961/lnvgy_fw_retimer_1.15.1-0_platform_x86-64.chg",
+     "FileHash": "858b46d37af76cfcbb3ce45848e422a873d3e743",
+     "Size": 2170
+    }
+   ],
+   "FixIdGroup": null,
+   "Protect": false
+  },
+  {
+   "FixID": "lnvgy_utl_lxce_bmu-1.0.1-3.1.27_anyos_32-64",
+   "Type": "SUP",
+   "ComponentID": "Utility",
+   "Submitter": "xubw2@lenovo.com",
+   "SubmitterVersion": null,
+   "SupersedesFixIDs": [
+    "lnvgy_utl_lxce_bmu-1.0.0-3.1.27_anyos_32-64"
+   ],
+   "RequisitesFixIDs": [],
+   "Files": [
+    {
+     "Type": "ChangeHist",
+     "Description": "change history",
+     "URL": "https://download.lenovo.com/servers/mig/2024/03/04/59455/lnvgy_utl_lxce_bmu-1.0.1-3.1.27_anyos_32-64.chg",
+     "FileHash": "28fcc14ed7d2425678c70a7f1e585f9c63e0e6c4",
+     "Size": 47
+    },
+    {
+     "Type": "Fix",
+     "Description": "fix",
+     "URL": "https://download.lenovo.com/servers/mig/2024/03/04/59455/lnvgy_utl_lxce_bmu-1.0.1-3.1.27_anyos_32-64.iso",
+     "FileHash": "5b99bd1ef5cf5e3f96d7066f17ae481d0e3b95e8",
+     "Size": 45821952
+    },
+    {
+     "Type": "ReadMe",
+     "Description": "readme",
+     "URL": "https://download.lenovo.com/servers/mig/2024/03/04/59455/lnvgy_utl_lxce_bmu-1.0.1-3.1.27_anyos_32-64.txt",
+     "FileHash": "f180328701a6e6d72d469862a2b8d1a571fb8291",
+     "Size": 192
+    },
+    {
+     "Type": "InstallXML",
+     "Description": "Maintenance Mode OS for BMU (For AnyOS) (InstallXML)",
+     "URL": "https://download.lenovo.com/servers/mig/2024/03/04/59455/lnvgy_utl_lxce_bmu-1.0.1-3.1.27_anyos_32-64.xml",
+     "FileHash": "8053a4e99a759487a1231d8f97f5d012109e72f5",
+     "Size": 47367
+    }
+   ],
+   "FixIdGroup": null,
+   "Protect": false
+  },
+  {
+   "FixID": "lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch",
+   "Type": "SUP",
+   "ComponentID": "XCC",
+   "Submitter": "mandrei@lenovo.com",
+   "SubmitterVersion": null,
+   "SupersedesFixIDs": [
+    "lnvgy_fw_xcc_d8bt68h-6.11_anyos_noarch"
+   ],
+   "RequisitesFixIDs": [],
+   "Files": [
+    {
+     "Type": "Fix",
+     "Description": "Payload file",
+     "URL": "https://download.lenovo.com/servers/mig/2025/04/15/62224/lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch.uxz",
+     "FileHash": "9a8bf8b159954c1737f1d22d8272703a5d2ca674",
+     "Size": 155582654
+    },
+    {
+     "Type": "DocFile",
+     "Description": "Additional documentation/utility",
+     "URL": "https://download.lenovo.com/servers/mig/2025/04/15/62224/lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch_extras.zip",
+     "FileHash": "0bf069dbfbc686620057113e8949d8a81aa9ef2b",
+     "Size": 447034
+    },
+    {
+     "Type": "ChangeHist",
+     "Description": "Change history (plain text)",
+     "URL": "https://download.lenovo.com/servers/mig/2025/04/15/62224/lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch.chg",
+     "FileHash": "86bb9d5392cb8ae0147fd5a8374ac5782e93e9ba",
+     "Size": 109342
+    },
+    {
+     "Type": "ReadMe",
+     "Description": "Release notes (plain text)",
+     "URL": "https://download.lenovo.com/servers/mig/2025/04/15/62224/lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch.txt",
+     "FileHash": "f09911715befbd44d504a7cbf028ce31678a1d86",
+     "Size": 8962
+    },
+    {
+     "Type": "InstallXML",
+     "Description": "XML file",
+     "URL": "https://download.lenovo.com/servers/mig/2025/04/15/62224/lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch.xml",
+     "FileHash": "eec9db1480fa4224630fa0917e797c21bcfd41fa",
+     "Size": 10215
+    }
+   ],
+   "FixIdGroup": null,
+   "Protect": false
+  },
+  {
+   "FixID": "lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64",
+   "Type": "SUP",
+   "ComponentID": "UEFI",
+   "Submitter": "inica@lenovo.com",
+   "SubmitterVersion": null,
+   "SupersedesFixIDs": [
+    "lnvgy_fw_uefi_d8e142d-3.60_anyos_32-64"
+   ],
+   "RequisitesFixIDs": [
+    "lnvgy_fw_uefi_d8e132g-3.10_anyos_32-64",
+    "lnvgy_fw_xcc_d8bt68j-6.12_anyos_noarch"
+   ],
+   "Files": [
+    {
+     "Type": "Fix",
+     "Description": "Payload file",
+     "URL": "https://download.lenovo.com/servers/mig/2025/08/29/63307/lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.uxz",
+     "FileHash": "26e73c4e38924767356dd7dd1486a761c613388a",
+     "Size": 15820667
+    },
+    {
+     "Type": "ChangeHist",
+     "Description": "Change history (plain text)",
+     "URL": "https://download.lenovo.com/servers/mig/2025/08/29/63307/lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.chg",
+     "FileHash": "71c3c06694efcd38caab26a516fac110b1c61a37",
+     "Size": 131262
+    },
+    {
+     "Type": "ReadMe",
+     "Description": "Release notes (plain text)",
+     "URL": "https://download.lenovo.com/servers/mig/2025/08/29/63307/lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.txt",
+     "FileHash": "3886e2d474e653472268ef535542c2562a88f674",
+     "Size": 8805
+    },
+    {
+     "Type": "InstallXML",
+     "Description": "XML file",
+     "URL": "https://download.lenovo.com/servers/mig/2025/08/29/63307/lnvgy_fw_uefi_d8e144c-3.70_anyos_32-64.xml",
+     "FileHash": "56b8a16de1ce036052aabc6e16fa8f758c5a3f39",
+     "Size": 10667
+    }
+   ],
+   "FixIdGroup": null,
+   "Protect": false
+  },
+  {
+   "FixID": "lnvgy_fw_lxpm_all136g-3.28.03_anyos_noarch",
+   "Type": "SUP",
+   "ComponentID": "LXPM",
+   "Submitter": "vvamsi@lenovo.com",
+   "SubmitterVersion": null,
+   "SupersedesFixIDs": [
+    "lnvgy_fw_lxpm_all134c-3.28.02_anyos_noarch"
+   ],
+   "RequisitesFixIDs": [],
+   "Files": [
+    {
+     "Type": "Fix",
+     "Description": "Payload file",
+     "URL": "https://download.lenovo.com/servers/mig/2026/02/13/64165/lnvgy_fw_lxpm_all136g-3.28.03_anyos_noarch.uxz",
+     "FileHash": "27bc8ba64bc99780614208c9ecd32012c8a40ad7",
+     "Size": 8425714
+    },
+    {
+     "Type": "ChangeHist",
+     "Description": "Change history (plain text)",
+     "URL": "https://download.lenovo.com/servers/mig/2026/02/13/64165/lnvgy_fw_lxpm_all136g-3.28.03_anyos_noarch.chg",
+     "FileHash": "d076450e8792a7c04e52fa76cbaf0b14d9c1a3aa",
+     "Size": 55622
+    },
+    {
+     "Type": "ReadMe",
+     "Description": "Release notes (plain text)",
+     "URL": "https://download.lenovo.com/servers/mig/2026/02/13/64165/lnvgy_fw_lxpm_all136g-3.28.03_anyos_noarch.txt",
+     "FileHash": "a9deda2739a1ddb8b19bea9ba9b8782944f91d3d",
+     "Size": 11417
+    },
+    {
+     "Type": "InstallXML",
+     "Description": "XML file",
+     "URL": "https://download.lenovo.com/servers/mig/2026/02/13/64165/lnvgy_fw_lxpm_all136g-3.28.03_anyos_noarch.xml",
+     "FileHash": "a88e0eb17cf10f320449dc7898c0061abbdb6062",
+     "Size": 9518
+    }
+   ],
+   "FixIdGroup": null,
+   "Protect": false
+  }
+ ],
+ "FixIdsNotFound": []
+}

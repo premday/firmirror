@@ -1,12 +1,12 @@
 # Firmirror
 
-A firmware mirroring tool that creates [LVFS](https://fwupd.org/)-compatible repositories by fetching and converting firmware from hardware vendors (Dell and HPE).
+A firmware mirroring tool that creates [LVFS](https://fwupd.org/)-compatible repositories by fetching and converting firmware from hardware vendors (Dell, HPE and Lenovo).
 
 ## Overview
 
 Firmirror automates the process of:
 
-- Fetching firmware catalogs from vendor sources (Dell DSU, HPE SDR)
+- Fetching firmware catalogs from vendor sources (Dell DSU, HPE SDR, Lenovo)
 - Downloading firmware packages
 - Converting vendor-specific formats to LVFS/fwupd AppStream metadata
 - Building CAB packages compatible with fwupd
@@ -17,7 +17,7 @@ This allows you to host your own firmware mirror that `fwupd` clients can consum
 
 ## Features
 
-- **Multi-vendor Support**: Dell (DSU catalog) and HPE (SDR repositories)
+- **Multi-vendor Support**: Dell (DSU catalog), HPE (SDR repositories) and Lenovo (ThinkSystem XCC and UEFI)
 - **Incremental Processing**: Tracks already-processed firmware to avoid re-downloading and re-processing on subsequent runs
 - **Concurrent Downloads**: Configurable concurrency for downloading and processing firmware entries
 - **Pluggable Storage**: Local filesystem or S3 (including S3-compatible services like MinIO)
@@ -77,7 +77,13 @@ Pre-built images are published to `ghcr.io/premday/firmirror` via CI.
   --hpe.enable \
   --hpe.gens=gen10,gen11
 
-# Mirror both vendors
+# Mirror Lenovo firmware for specific machine types (at least one is required)
+./firmirror refresh /output/dir \
+  --lenovo.enable \
+  --lenovo.machine-types=7D2X \
+  --lenovo.machine-types=7D2Y
+
+# Mirror two vendors
 ./firmirror refresh /output/dir \
   --dell.enable \
   --dell.machines-id=0C60 \
@@ -116,6 +122,10 @@ Pre-built images are published to `ghcr.io/premday/firmirror` via CI.
 | `--hpe.enable` | Enable HPE firmware mirroring | `false` |
 | `--hpe.gens` | Generations to fetch (`gen8`–`gen12`) | `gen8,gen9,gen10,gen11,gen12` |
 | `--hpe.base-url` | Copy of `https://downloads.linux.hpe.com/SDR/repo` to read from: an HTTP(S) URL, a `file://` URL, or a directory | (the SDR repository itself) |
+| **Lenovo** | | |
+| `--lenovo.enable` | Enable Lenovo firmware mirroring | `false` |
+| `--lenovo.machine-types` | Machine types to fetch (4 characters, e.g. `7D2X`). Can be specified multiple times. Required when Lenovo is enabled | (required) |
+| `--lenovo.catalog-url` | Catalog service to ask for the packages of a machine type | (the one Lenovo's own tools use) |
 | **S3 Storage** | | |
 | `--s3.enable` | Use S3 storage backend instead of local filesystem | `false` |
 | `--s3.cleanup` | Replace rebuilt releases in metadata and delete unreferenced CAB packages from S3 after a successful metadata save | `false` |
@@ -483,9 +493,49 @@ Machine IDs are 4-character hexadecimal codes representing Dell machine types (e
 
 Fetches firmware from HPE SDR repositories (`https://downloads.linux.hpe.com/SDR/repo/`). Supports Gen8 through Gen12 servers. Only `.fwpkg` packages are included (the LVFS-compatible format for HPE firmware).
 
+### Lenovo
+
+Fetches the firmware of ThinkSystem servers from Lenovo's catalog service
+(`https://support.lenovo.com/services/ContentService/SearchDrivers`), which lists
+the packages of a machine type, and from `download.lenovo.com`. Only what a BMC
+flashes over Redfish is included: the XCC (BMC) and UEFI packages that name no
+operating system (`_anyos_`). LXPM, drivers, utilities and images are left out.
+
+Machine types are 4 characters (e.g. `7D2X` for the ThinkSystem SR645). At least
+one is required: Lenovo lists its firmware per machine type, so there is no "all".
+Each machine type is one query to the catalog, made at least 5 seconds apart, and
+the packages of a machine type are all the releases the catalog still lists.
+
+```bash
+./firmirror refresh /output --lenovo.enable --lenovo.machine-types=7D2X --lenovo.machine-types=7D2Y
+```
+
+Things to know:
+
+- Lenovo's sites filter the clients they do not know. Requests to Lenovo carry a
+  user agent that starts like a browser's and names firmirror, the form Lenovo
+  agreed to; the other vendors are read with `firmirror`.
+- The CAB carries the `.uxz` package as Lenovo publishes it, checked against the
+  SHA1 of the catalog. Which of the `.uxz` and the `.upd` inside it each XCC
+  generation takes is not confirmed on a device.
+- **The device GUIDs are not confirmed.** fwupd matches a Lenovo device by the
+  `SoftwareId` its BMC reports in `FirmwareInventory`, which Lenovo's package
+  metadata does not hold. The layout used is `BMC-<software element ID>-10` for
+  the XCC and `UEFI-<software element ID>-6` for the UEFI, read from the example
+  in Lenovo's Redfish documentation (`BMC-CDI3-10`) and one in fwupd's tests
+  (`UEFI-AFE1-6`). The trailing number is assumed to depend on the kind of
+  firmware only. Compare the GUIDs of the published components with those of a
+  real XCC (`fwupdtool get-devices`) before relying on this mirror. A warning
+  says so on every run.
+- Builds with an odd milestone (the two digits after the first four characters
+  of the build number) are unsigned ones, which fwupd identifies differently:
+  they are skipped.
+- `--lenovo.catalog-url` and the package locations are not read from a local
+  mirror: Lenovo publishes none.
+
 ### Reading from a local mirror
 
-Both vendors publish their repository over rsync as well as over HTTP, as
+Dell and HPE publish their repository over rsync as well as over HTTP, as
 [HPE](https://downloads.linux.hpe.com/) documents, so a site that already keeps
 a copy can mirror from that copy instead of from the vendor. `--hpe.base-url`
 and `--dell.base-url` take whatever the copy is reachable as: an HTTP(S) URL, a
@@ -548,7 +598,8 @@ Note: Some tests require `fwupdtool` and `jcat-tool` to be installed.
 │   ├── lvfs/                     # LVFS AppStream XML types
 │   ├── vendors/
 │   │   ├── dell/                 # Dell vendor implementation
-│   │   └── hpe/                  # HPE vendor implementation
+│   │   ├── hpe/                  # HPE vendor implementation
+│   │   └── lenovo/               # Lenovo vendor implementation
 │   └── utils/                    # Shared utilities (HTTP download, etc.)
 ├── chart/                        # Helm chart for Kubernetes deployment
 ├── contrib/                      # Helper scripts (certificate generation)

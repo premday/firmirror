@@ -80,6 +80,17 @@ vendors:
     # Example: "https://mirror.example.com/SDR/repo"
     baseUrl: ""
 
+  # Lenovo firmware configuration
+  lenovo:
+    enabled: false
+    # Comma-separated list of Lenovo machine types (4-character codes), required
+    # when Lenovo is enabled: Lenovo lists its firmware per machine type.
+    # Example: "7D2X,7D2Y"
+    machineTypes: ""
+    # The catalog service to ask for the packages of a machine type, if not the
+    # one Lenovo's own tools use.
+    catalogUrl: ""
+
 storage:
   # Output directory inside the container
   outputDir: /data/firmirror
