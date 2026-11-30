@@ -1,6 +1,6 @@
 # Firmirror
 
-A firmware mirroring tool that creates [LVFS](https://fwupd.org/)-compatible repositories by fetching and converting firmware from hardware vendors (Dell, HPE and Lenovo).
+A firmware mirroring tool that creates [LVFS](https://fwupd.org/)-compatible repositories by fetching and converting firmware from hardware vendors (Dell, HPE and Lenovo (beta)).
 
 ## Overview
 
@@ -17,7 +17,7 @@ This allows you to host your own firmware mirror that `fwupd` clients can consum
 
 ## Features
 
-- **Multi-vendor Support**: Dell (DSU catalog), HPE (SDR repositories) and Lenovo (ThinkSystem XCC and UEFI)
+- **Multi-vendor Support**: Dell (DSU catalog), HPE (SDR repositories) and Lenovo (ThinkSystem XCC and UEFI, beta: not formally tested)
 - **Incremental Processing**: Tracks already-processed firmware to avoid re-downloading and re-processing on subsequent runs
 - **Concurrent Downloads**: Configurable concurrency for downloading and processing firmware entries
 - **Pluggable Storage**: Local filesystem or S3 (including S3-compatible services like MinIO)
@@ -122,7 +122,7 @@ Pre-built images are published to `ghcr.io/premday/firmirror` via CI.
 | `--hpe.enable` | Enable HPE firmware mirroring | `false` |
 | `--hpe.gens` | Generations to fetch (`gen8`–`gen12`) | `gen8,gen9,gen10,gen11,gen12` |
 | `--hpe.base-url` | Copy of `https://downloads.linux.hpe.com/SDR/repo` to read from: an HTTP(S) URL, a `file://` URL, or a directory | (the SDR repository itself) |
-| **Lenovo** | | |
+| **Lenovo (beta)** | | |
 | `--lenovo.enable` | Enable Lenovo firmware mirroring | `false` |
 | `--lenovo.machine-types` | Machine types to fetch (4 characters, e.g. `7D2X`). Can be specified multiple times. Required when Lenovo is enabled | (required) |
 | `--lenovo.catalog-url` | Catalog service to ask for the packages of a machine type | (the one Lenovo's own tools use) |
@@ -494,6 +494,9 @@ Machine IDs are 4-character hexadecimal codes representing Dell machine types (e
 Fetches firmware from HPE SDR repositories (`https://downloads.linux.hpe.com/SDR/repo/`). Supports Gen8 through Gen12 servers. Only `.fwpkg` packages are included (the LVFS-compatible format for HPE firmware).
 
 ### Lenovo
+
+> **Beta.** Lenovo support has not been formally tested, on a device or
+> otherwise. Expect rough edges, and check what it publishes before relying on it.
 
 Fetches the firmware of ThinkSystem servers from Lenovo's catalog service
 (`https://support.lenovo.com/services/ContentService/SearchDrivers`), which lists

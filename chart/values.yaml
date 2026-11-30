@@ -80,7 +80,7 @@ vendors:
     # Example: "https://mirror.example.com/SDR/repo"
     baseUrl: ""
 
-  # Lenovo firmware configuration
+  # Lenovo firmware configuration. Beta: it has not been formally tested.
   lenovo:
     enabled: false
     # Comma-separated list of Lenovo machine types (4-character codes), required

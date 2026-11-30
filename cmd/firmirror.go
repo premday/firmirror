@@ -32,7 +32,7 @@ type HPEFlags struct {
 }
 
 type LenovoFlags struct {
-	Enable       bool     `help:"Enable Lenovo firmware fetching." default:"false"`
+	Enable       bool     `help:"Enable Lenovo firmware fetching. Beta: it has not been formally tested." default:"false"`
 	MachineTypes []string `help:"List of machine types to fetch firmware for. They are 4 characters, for example \"7D2X\" for the ThinkSystem SR645. At least one is required when Lenovo is enabled: Lenovo lists its firmware per machine type, and each one is one query to its catalog."`
 	CatalogURL   string   `help:"Ask this catalog service for the packages of a machine type instead of the one Lenovo's own tools use. It must be an HTTP(S) URL." default:"https://support.lenovo.com/services/ContentService/SearchDrivers"`
 }

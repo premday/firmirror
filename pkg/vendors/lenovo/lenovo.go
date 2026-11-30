@@ -74,6 +74,7 @@ func NewLenovoVendor(machineTypes []string, catalogURL string) *LenovoVendor {
 // FetchCatalog implements the Vendor interface
 func (lv *LenovoVendor) FetchCatalog(ctx context.Context) (firmirror.Catalog, error) {
 	ctx = utils.WithUserAgent(ctx, UserAgent)
+	slog.Warn("Lenovo support is beta: it has not been formally tested, on a device or otherwise")
 	slog.Warn("Lenovo device GUIDs follow a layout of the SoftwareId a BMC reports that is read from examples, not confirmed: check them against the FirmwareInventory of a real XCC before relying on this mirror")
 
 	entries := map[string]*LenovoFirmwareEntry{}
