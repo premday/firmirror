@@ -57,7 +57,7 @@ The following table lists the configurable parameters of the Firmirror chart and
 | `vendors.hpe.enabled` | Enable HPE firmware sync | `false` |
 | `vendors.hpe.gens` | Comma-separated HPE generations (gen10,gen11,gen12) | `""` |
 | `vendors.hpe.baseUrl` | Copy of `https://downloads.linux.hpe.com/SDR/repo` to read from (URL, `file://` URL or directory) | `""` |
-| `vendors.lenovo.enabled` | Enable Lenovo firmware sync | `false` |
+| `vendors.lenovo.enabled` | Enable Lenovo firmware sync (beta, not formally tested) | `false` |
 | `vendors.lenovo.machineTypes` | Comma-separated Lenovo machine types (required when enabled) | `""` |
 | `vendors.lenovo.catalogUrl` | Catalog service to ask for the packages of a machine type | `""` (the one Lenovo's own tools use) |
 | `storage.outputDir` | Output directory inside container (for local storage) | `/data/firmirror` |
