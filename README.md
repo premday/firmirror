@@ -63,35 +63,35 @@ Pre-built images are published to `ghcr.io/premday/firmirror` via CI.
 
 ```bash
 # Mirror Dell firmware for specific machine types
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --dell.enable \
   --dell.machines-id=0C60 \
   --dell.machines-id=0C61
 
 # Mirror Dell firmware (all, no filter)
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --dell.enable
 
 # Mirror HPE firmware for specific generations
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --hpe.enable \
   --hpe.gens=gen10,gen11
 
 # Mirror Lenovo firmware for specific machine types (at least one is required)
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --lenovo.enable \
   --lenovo.machine-types=7D2X \
   --lenovo.machine-types=7D2Y
 
 # Mirror two vendors
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --dell.enable \
   --dell.machines-id=0C60 \
   --hpe.enable \
   --hpe.gens=gen10
 
 # With metadata signing
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --hpe.enable \
   --hpe.gens=gen10,gen11,gen12 \
   --sign.certificate=cert.pem \
@@ -311,7 +311,7 @@ Do not run two refreshes at once: a run that mirrors new firmware replaces what 
 The default backend. Write CAB packages and metadata directly to a directory on disk.
 
 ```bash
-./firmirror refresh /data/firmware --hpe.enable --hpe.gens=gen11
+./firmirror refresh --output-dir=/data/firmware --hpe.enable --hpe.gens=gen11
 ```
 
 ### S3
@@ -349,7 +349,7 @@ Firmirror can sign LVFS metadata using the JCAT format, which is compatible with
 contrib/makecert.sh
 # Produces cert.pem and key.pem using GnuTLS certtool
 
-./firmirror refresh /output/dir \
+./firmirror refresh --output-dir=/output/dir \
   --hpe.enable --hpe.gens=gen11 \
   --sign.certificate=cert.pem \
   --sign.private-key=key.pem
@@ -387,16 +387,16 @@ helm install firmirror ./chart \
 
 ### Dell
 
-Fetches firmware from the Dell DSU catalog (`https://dl.dell.com/catalog/catalog.xml.gz`). Only firmware entries (ComponentType `FRMW`) are included; drivers are excluded.
+Fetches firmware from the Dell DSU catalog (`https://dl.dell.com/catalog/catalog.xml.gz`). Only firmware (ComponentType `FRMW`) and BIOS entries are included; drivers and applications are excluded.
 
 Machine IDs are 4-character hexadecimal codes representing Dell machine types (e.g. `0C60` corresponds to the PowerEdge C6615 series). You can specify multiple IDs by repeating the flag. If no machine IDs are specified, **all** Dell firmware is included (this can take a very long time).
 
 ```bash
 # Filter to specific machine types
-./firmirror refresh /output --dell.enable --dell.machines-id=0C60 --dell.machines-id=0C61
+./firmirror refresh --output-dir=/output --dell.enable --dell.machines-id=0C60 --dell.machines-id=0C61
 
 # No filter: fetch all Dell firmware
-./firmirror refresh /output --dell.enable
+./firmirror refresh --output-dir=/output --dell.enable
 ```
 
 ### HPE
@@ -420,7 +420,7 @@ Each machine type is one query to the catalog, made at least 5 seconds apart, an
 the packages of a machine type are all the releases the catalog still lists.
 
 ```bash
-./firmirror refresh /output --lenovo.enable --lenovo.machine-types=7D2X --lenovo.machine-types=7D2Y
+./firmirror refresh --output-dir=/output --lenovo.enable --lenovo.machine-types=7D2X --lenovo.machine-types=7D2Y
 ```
 
 Things to know:
@@ -449,12 +449,12 @@ or `file:relative/path`; one that names another host is refused.
 
 ```bash
 # Mirror from directories kept up to date with rsync
-./firmirror refresh /output \
+./firmirror refresh --output-dir=/output \
   --hpe.enable --hpe.gens=gen11 --hpe.base-url=/srv/mirror/SDR/repo \
   --dell.enable --dell.machines-id=0C60 --dell.base-url=/srv/mirror/dell
 
 # Or from an internal web server
-./firmirror refresh /output \
+./firmirror refresh --output-dir=/output \
   --hpe.enable --hpe.gens=gen11 --hpe.base-url=https://mirror.example.com/SDR/repo
 ```
 
